@@ -13,7 +13,7 @@ test('5A6-E1: help filters by role and search and makes no API request',async({p
  await page.getByRole('radio',{name:'Chofer',exact:true}).check();
  await expect(page.getByRole('heading',{name:'Registrar a un pasajero que llega en persona'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Buscar un viaje y elegir plazas'})).toHaveCount(0);
- await page.getByRole('radio',{name:'Todos',exact:true}).check();
+ await page.getByRole('radio',{name:'Todos los temas',exact:true}).check();
  await page.getByLabel('Buscar en la ayuda').fill('reserva se registro');
  await expect(page.getByRole('heading',{name:'Si no sabes si tu reserva se registró'})).toBeVisible();
  await page.getByLabel('Buscar en la ayuda').fill('zzzz');

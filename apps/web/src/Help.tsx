@@ -17,7 +17,7 @@ export function HelpPage({go}:{go:(href:string)=>void}){
   <p>Guía del laboratorio por rol. Se lee sin conexión una vez cargada la página y no envía nada.</p>
   <div className="help-controls">
    <fieldset className="help-roles"><legend>Ver ayuda para</legend>
-    {order.map(r=><label key={r} className={role===r?'selected':''}><input type="radio" name="help-role" value={r} checked={role===r} onChange={()=>setRole(r)}/>{r==='TODOS'?'Todos':roleLabels[r]}</label>)}
+    {order.map(r=><label key={r} className={role===r?'selected':''}><input type="radio" name="help-role" value={r} checked={role===r} onChange={()=>setRole(r)}/>{r==='TODOS'?'Todos los temas':roleLabels[r]}</label>)}
    </fieldset>
    <label className="help-search">Buscar en la ayuda<input type="search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={80}/></label>
   </div>

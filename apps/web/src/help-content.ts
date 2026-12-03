@@ -6,7 +6,7 @@ export type HelpRole='PASAJERO'|'CHOFER'|'ADMINISTRACION'|'GENERAL';
 export type HelpKind='INFORMACION'|'INCIDENCIA'|'REVISION';
 export type HelpTopic={id:string;role:HelpRole;kind:HelpKind;title:string;steps:string[];note?:string;link?:{href:string;label:string}};
 
-export const roleLabels:Record<HelpRole,string>={PASAJERO:'Pasajero',CHOFER:'Chofer',ADMINISTRACION:'Administración',GENERAL:'Para todos'};
+export const roleLabels:Record<HelpRole,string>={PASAJERO:'Pasajero',CHOFER:'Chofer',ADMINISTRACION:'Administración',GENERAL:'General'};
 export const kindLabels:Record<HelpKind,string>={INFORMACION:'Información',INCIDENCIA:'Incidencia',REVISION:'Requiere revisión'};
 
 export const helpTopics:HelpTopic[]=[
@@ -57,7 +57,7 @@ export const helpTopics:HelpTopic[]=[
  {id:'admin-horario',role:'ADMINISTRACION',kind:'INFORMACION',title:'Horario sin personal',steps:[
   'Fíjalo en el directorio administrativo, dentro de tu asociación.',
   'Durante ese horario, el chofer en turno puede registrar pasajeros presenciales.',
-  'Solo un administrador sin ámbito limitado puede cambiarlo; cada cambio queda auditado.'],link:{href:'/administracion',label:'Ir a administración'}},
+  'Solo un administrador de toda la asociación (no limitado a algunas rutas) puede cambiarlo; cada cambio queda registrado.'],link:{href:'/administracion',label:'Ir a administración'}},
  {id:'admin-incidencias',role:'ADMINISTRACION',kind:'INCIDENCIA',title:'Incidencias, reasignaciones y rescates',steps:[
   'Confirma la incidencia reportada antes de reasignar.',
   'Reasigna solo a un vehículo apto, libre y autorizado de tu propia asociación.',

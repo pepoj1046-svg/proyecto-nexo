@@ -54,7 +54,7 @@ export function AccountPage(){
     {account&&<>
      <dl className="account-facts"><dt>Nombre visible</dt><dd>{account.label}</dd></dl>
      <h3>Roles activos</h3>
-     {account.roles.length?<ul className="account-roles">{account.roles.map((r,i)=><li key={i}><strong>{roleNames[r.role]??r.role}</strong><span>{r.association.replace(' · ficticia','')}</span>{r.restricted&&<span className="pending-tag">Ámbito limitado</span>}</li>)}</ul>
+     {account.roles.length?<ul className="account-roles">{account.roles.map((r,i)=><li key={i}><strong>{roleNames[r.role]??r.role}</strong><span>{r.association.replace(' · ficticia','')}</span>{r.restricted&&<span className="pending-tag">Solo algunas rutas</span>}</li>)}</ul>
       :<p>Esta cuenta viaja como pasajero y no tiene roles en ninguna asociación.</p>}
      <p className="account-note"><Icon name="lock" size={16}/>El nombre y los roles los gestiona la administración. Desde aquí no se pueden modificar.</p>
      <button type="button" className="button quiet" onClick={()=>void logout()} disabled={busy}>Cerrar sesión</button>
