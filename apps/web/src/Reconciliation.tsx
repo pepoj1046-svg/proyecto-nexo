@@ -25,9 +25,9 @@ export function ReconciliationPanel(){
   catch(e){setError(message(e));}finally{setBusy(false);}};
  return <section className="ratings-panel reconciliation-panel" aria-labelledby="reconciliation-title">
   <h2 id="reconciliation-title"><Icon name="shield" size={22}/>Conciliación diaria (simulada)</h2>
-  <p><strong>Sin dinero real.</strong> El importe esperado es la suma de los pagos marcados como verificados en la simulación ese día. Solo un administrador sin ámbito limitado puede cerrar el día, una sola vez.</p>
+  <p><strong>Sin dinero real.</strong> El importe esperado es la suma de los pagos marcados como verificados en la simulación ese día. Solo un administrador de toda la asociación (no limitado a algunas rutas) puede cerrar el día, una sola vez.</p>
   {!assocs&&<button type="button" className="button quiet" disabled={busy} onClick={()=>void start()}>Abrir conciliación</button>}
-  {assocs&&(assocs.length===0?<p>No administras ninguna asociación sin ámbito limitado.</p>:<div className="reconciliation-form">
+  {assocs&&(assocs.length===0?<p>Tu cuenta administra solo algunas rutas. El cierre de caja lo hace un administrador de toda la asociación.</p>:<div className="reconciliation-form">
    <label>Asociación<select value={assoc} onChange={e=>{setAssoc(e.target.value);setData(null);}}>{assocs.map(a=><option key={a.associationId} value={a.associationId}>{a.name.replace(' · ficticia','')}</option>)}</select></label>
    <label>Día<input type="date" value={day} max={today} onChange={e=>{setDay(e.target.value);setData(null);}}/></label>
    <button type="button" className="button quiet" disabled={busy||!day} onClick={()=>void view()}>Consultar día</button>

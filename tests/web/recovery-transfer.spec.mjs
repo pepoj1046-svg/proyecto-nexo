@@ -17,7 +17,7 @@ test('traslado anterior a salida: consentimiento del responsable, aprobación re
   await rejected(a,'/api/recovery/command',approval.body,'CONSENT_USED',409);
   const after=await audit.read(target);expect(bookingContract(after)).toEqual(bookingContract(before));expect(after.bookings[0].status).toBe('CONFIRMED');expect(after.trip.departed_at).toBeNull();expect(after.movements).toHaveLength(0);expect((await audit.read(source)).trip.status).toBe('QUEUED');expect((await audit.read(source)).bookings.filter(b=>b.status==='CONFIRMED')).toHaveLength(0);
   await d.getByRole('button',{name:'Actualizar operación',exact:true}).click();await expect(d.locator('.trip-operations')).toContainText('Reserva confirmada');await expect(d.locator('.trip-facts')).toContainText('4/6');
-  await booking.getByRole('button',{name:'Actualizar incidencia y traslado',exact:true}).click();await expect(booking).toContainText('Vehículo asignado: FICTICIO-RESCATE-ORIGEN');await expect(booking).toContainText('utilizado');await expect(booking.locator('strong').first()).toContainText('Confirmada por administración');await expect(booking).toContainText(id);
+  await booking.getByRole('button',{name:'Actualizar incidencia y traslado',exact:true}).click();await expect(booking).toContainText('Trufi: FICTICIO-RESCATE-ORIGEN');await expect(booking).toContainText('utilizado');await expect(booking.locator('strong').first()).toContainText('Confirmada por administración');await expect(booking).toContainText(id);
   await recordEvidence('traslado',info.project.name,'confirmado',after,page);
  }finally{await audit.close();await admin.close();await driver.close();}
 });

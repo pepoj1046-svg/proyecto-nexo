@@ -78,3 +78,26 @@ html.pref-large-text body{zoom:1.15}html.pref-high-contrast{--muted:#2f3b36;--li
 .notices-panel{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}.notices-panel h2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:1.15rem;margin:0 0 8px}.notice-count{background:#12483e;color:#fff;border-radius:999px;padding:2px 10px;font-size:.82rem}.notice-actions{display:flex;flex-wrap:wrap;gap:8px}.notice-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.notice-list li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.notice-list li.unread{border-left:4px solid var(--green);font-weight:600}.notice-time{color:var(--muted);font-weight:400;font-size:.9rem}
 /* Etapa 7A Conciliación simulada */
 .reconciliation-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px}.reconciliation-form label{display:grid;gap:6px;font-weight:600}.reconciliation-form input,.reconciliation-form select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:400;min-width:180px}.reconciliation-result{margin-top:14px}.closing-cuadra{color:#155b3f}.closing-discrepancia{color:#7a2b14}
+/* 11A: role-aware navigation, quieter staff access and footer link. */
+.nav-staff{display:flex;align-items:center;gap:14px;border-left:1px solid var(--line);padding-left:20px;font-size:12px}
+.nav-staff-label{color:#555e57;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+.nav-staff>a{color:#4f5a52;font-weight:600;display:grid;align-items:center;min-height:44px;position:relative}
+.nav-staff>a[aria-current=page]{color:var(--green)}
+.footer-link{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.nav-staff{flex-direction:column;align-items:stretch;gap:0;border-left:0;border-top:1px solid var(--line);margin-top:8px;padding:10px 0 0}.nav-staff-label{padding:4px 12px 6px}.nav-staff>a{min-height:44px;padding-inline:12px;border-radius:7px}.nav-staff>a[aria-current=page]{background:#f0f5e9}}
+.full-trips>summary{cursor:pointer;font-size:12px;font-weight:650;color:#5a6452;padding:10px 4px;list-style:none}
+.full-trips>summary::before{content:"▸ ";}
+.full-trips[open]>summary::before{content:"▾ ";}
+.full-trips>.trip-card{margin-top:13px}
+/* 11A: passenger booking card, quieter reference and grouped secondary consultations. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.booking-code{font-size:11px!important;color:#555e57!important}
+.booking-code code{font-size:10px;background:#f2f4ee;padding:2px 5px;border-radius:4px;word-break:break-all}
+.booking-more{margin-top:14px;padding:12px 14px;border:1px dashed #d8dfd2;border-radius:10px;background:#fafbf7;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.booking-more>*{flex:0 1 auto;min-width:0}
+.booking-more>.booking-more-title{flex-basis:100%;margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#4f5a52}
+.booking-more .button.quiet{min-height:38px;font-size:11.5px;padding:8px 12px}
+.login-note{font-size:12px;color:#4f5a52;background:#f3f5ee;border-radius:7px;padding:8px 10px;margin:6px 0 12px}
+.mode-field{display:flex;flex-direction:column;gap:8px;margin:18px 0 6px;font-weight:600;font-size:14px;color:#4c6842}
+.mode-field>select{height:46px;padding:0 14px;border:1px solid #dbe5d1;border-radius:8px;background:#fff;color:#3b5d2d;font-size:14px;font-weight:500}
+@media(max-width:580px){.search-fields>.locality-field:first-child .field-hint{padding-right:58px}}

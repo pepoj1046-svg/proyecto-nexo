@@ -7,10 +7,14 @@ export function ticketShape(t){return!!t&&typeof t==='object'&&!Array.isArray(t)
 // After invalidation the caller may regenerate a NEW epoch (D2-B, 5A.4-B3): the old
 // secret is dropped, so a ticket of a previous epoch can never authenticate again.
 export function createRecoveryTickets({environmentId,origin,clock=Date.now,monotonic=()=>performance.now(),newEnvironmentId=randomUUID}={}){
+ // 11A: Windows adjusts its wall clock (time sync) while the monotonic clock keeps running, so a
+ // 1-second limit invalidated every ticket after a few minutes of normal use. Expiry is computed
+ // from the monotonic clock; the wall clock only detects real jumps (rollback, suspension, resets).
+ const CLOCK_SLACK_MS=3000,CLOCK_DRIFT_RATE=0.005;
  let epoch;
  const anchor=id=>{const wall=clock(),mono=monotonic();epoch={id,secret:randomBytes(32),baseWall:wall,baseMono:mono,lastWall:wall,lastElapsed:0,invalid:false};};
  anchor(environmentId);
- const now=()=>{const e=epoch,wall=clock(),elapsed=monotonic()-e.baseMono;if(!Number.isFinite(wall)||!Number.isFinite(elapsed)||elapsed<e.lastElapsed||wall<e.lastWall||Math.abs(wall-(e.baseWall+elapsed))>1000)e.invalid=true;e.lastWall=wall;e.lastElapsed=elapsed;if(e.invalid)throw error('ENVIRONMENT_CHANGED');return e.baseWall+elapsed;};
+ const now=()=>{const e=epoch,wall=clock(),elapsed=monotonic()-e.baseMono;if(!Number.isFinite(wall)||!Number.isFinite(elapsed)||elapsed<e.lastElapsed||wall<e.lastWall-CLOCK_SLACK_MS||Math.abs(wall-(e.baseWall+elapsed))>CLOCK_SLACK_MS+elapsed*CLOCK_DRIFT_RATE)e.invalid=true;e.lastWall=wall;e.lastElapsed=elapsed;if(e.invalid)throw error('ENVIRONMENT_CHANGED');return e.baseWall+elapsed;};
  const canonical=t=>JSON.stringify([t.v,t.app,origin,t.environmentId,t.accountRef,t.family,t.key,t.createdAt,t.expiresAt]);
  const sign=(t,e=epoch)=>createHmac('sha256',e.secret).update(canonical(t)).digest('base64url');
  function verify(t,account){
