@@ -80,8 +80,8 @@ html.pref-large-text body{zoom:1.15}html.pref-high-contrast{--muted:#2f3b36;--li
 .reconciliation-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px}.reconciliation-form label{display:grid;gap:6px;font-weight:600}.reconciliation-form input,.reconciliation-form select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:400;min-width:180px}.reconciliation-result{margin-top:14px}.closing-cuadra{color:#155b3f}.closing-discrepancia{color:#7a2b14}
 /* 11A: role-aware navigation, quieter staff access and footer link. */
 .nav-staff{display:flex;align-items:center;gap:14px;border-left:1px solid var(--line);padding-left:20px;font-size:12px}
-.nav-staff-label{color:#7a8279;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:10px}
-.nav-staff>a{color:#6b746e;font-weight:600;display:grid;align-items:center;min-height:44px;position:relative}
+.nav-staff-label{color:#555e57;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+.nav-staff>a{color:#4f5a52;font-weight:600;display:grid;align-items:center;min-height:44px;position:relative}
 .nav-staff>a[aria-current=page]{color:var(--green)}
 .footer-link{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.nav-staff{flex-direction:column;align-items:stretch;gap:0;border-left:0;border-top:1px solid var(--line);margin-top:8px;padding:10px 0 0}.nav-staff-label{padding:4px 12px 6px}.nav-staff>a{min-height:44px;padding-inline:12px;border-radius:7px}.nav-staff>a[aria-current=page]{background:#f0f5e9}}
@@ -91,13 +91,13 @@ html.pref-large-text body{zoom:1.15}html.pref-high-contrast{--muted:#2f3b36;--li
 .full-trips>.trip-card{margin-top:13px}
 /* 11A: passenger booking card, quieter reference and grouped secondary consultations. */
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.booking-code{font-size:11px!important;color:#7a8279!important}
+.booking-code{font-size:11px!important;color:#555e57!important}
 .booking-code code{font-size:10px;background:#f2f4ee;padding:2px 5px;border-radius:4px;word-break:break-all}
 .booking-more{margin-top:14px;padding:12px 14px;border:1px dashed #d8dfd2;border-radius:10px;background:#fafbf7;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .booking-more>*{flex:0 1 auto;min-width:0}
-.booking-more>.booking-more-title{flex-basis:100%;margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#6b746e}
+.booking-more>.booking-more-title{flex-basis:100%;margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#4f5a52}
 .booking-more .button.quiet{min-height:38px;font-size:11.5px;padding:8px 12px}
-.login-note{font-size:12px;color:#6b746e;background:#f3f5ee;border-radius:7px;padding:8px 10px;margin:6px 0 12px}
+.login-note{font-size:12px;color:#4f5a52;background:#f3f5ee;border-radius:7px;padding:8px 10px;margin:6px 0 12px}
 .mode-field{display:flex;flex-direction:column;gap:8px;margin:18px 0 6px;font-weight:600;font-size:14px;color:#4c6842}
 .mode-field>select{height:46px;padding:0 14px;border:1px solid #dbe5d1;border-radius:8px;background:#fff;color:#3b5d2d;font-size:14px;font-weight:500}
 @media(max-width:580px){.search-fields>.locality-field:first-child .field-hint{padding-right:58px}}
