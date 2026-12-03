@@ -23,7 +23,7 @@ test('4A2/5A3: stale rejection allows a new intent but a known receipt recovers 
   await confirm();await form.getByRole('button',{name:'Restaurar permiso DRIVER existente',exact:true}).click();await expect(form.getByRole('alert')).toBeVisible();expect((await audit.access(id)).active).toBe(true);expect((await audit.access(id)).events).toHaveLength(2);
   await expect(panel.getByRole('button',{name:'Actualizar directorio',exact:true})).toBeDisabled();
   await expect(page.getByRole('button',{name:'Cerrar sesión',exact:true})).toBeDisabled();
-  await navigate(page,'Plataforma');await expect(form).toBeVisible();await expect(page).toHaveURL(/\/administracion$/);
+  await navigate(page,'Administración general');await expect(form).toBeVisible();await expect(page).toHaveURL(/\/administracion$/);
   await page.evaluate(()=>new Promise(resolve=>{window.addEventListener('popstate',()=>resolve(null),{once:true});history.back();}));await expect(page).toHaveURL(/\/administracion$/);await expect(form).toBeVisible();
   await mkdir('.local/e2e-4a6',{recursive:true});await page.screenshot({path:`.local/e2e-4a6/intento-protegido-${info.project.name}.png`,fullPage:true});
   await form.getByRole('button',{name:'Consultar estado e historial administrativo',exact:true}).click();await expect(form).toContainText('DRIVER activo');await form.getByRole('button',{name:'Reintentar el mismo cambio de permiso',exact:true}).click();await expect(form).toContainText('Actuación confirmada y auditada');expect(keys).toHaveLength(2);expect(keys[0]).not.toBe(keys[1]);expect((await audit.access(id)).events).toHaveLength(2);
